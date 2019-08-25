@@ -10,17 +10,17 @@ Here's how to use it from python...
 
 And here's some sample code:
 
-> import isotp
+`import isotp`
 
-> s = isotp.socket()
-> # Configuring the sockets.
-> s.set_opts(0x480, frame_txtime=0)
+`s = isotp.socket()`
+`#Configuring the sockets.`
+`s.set_opts(0x480, frame_txtime=0) # 0x400 (NOFLOW_MODE, 0x80 FORCESTMIN`
 
-> s.bind("can0", isotp.Address(isotp.AddressingMode.Normal_29bits, rxid=0x0cbe0111, txid=0x0cbe1101))
+`s.bind("can0", isotp.Address(isotp.AddressingMode.Normal_29bits, rxid=0x0cbe0111, txid=0x0cbe1101))`
 
-> # Serial Number Request
-> s.send(b'\x04\x00\x0d')
+`#Serial Number Request`
+`s.send(b'\x04\x00\x0d')`
 
-> #RPM Request
-> print("Payload sent, waiting for end of transmission")
-> print(s.recv())
+`#RPM Request`
+`print("Payload sent, waiting for end of transmission")`
+`print(s.recv())`
