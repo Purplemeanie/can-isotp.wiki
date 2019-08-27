@@ -23,8 +23,11 @@ And here's some sample code:
 `s.bind("can0", isotp.Address(isotp.AddressingMode.Normal_29bits, rxid=0x0cbe0111, txid=0x0cbe1101))`
 
 `#Serial Number Request`
+
 `s.send(b'\x04\x00\x0d')`
 
 `#RPM Request`
+
 `print("Payload sent, waiting for end of transmission")`
+
 `print(s.recv())`
